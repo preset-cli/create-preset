@@ -40,16 +40,11 @@ describe('Create Preset website contract', () => {
   })
 
   test('publishes the preset JSON Schema', () => {
-    const schemaPath = join(
-      process.cwd(),
-      '../schema/preset.schema.json',
-    )
+    const schemaPath = join(process.cwd(), '../schema/preset.schema.json')
     const schema = JSON.parse(readFileSync(schemaPath, 'utf8')) as {
       $id?: string
     }
-    expect(schema.$id).toBe(
-      'https://preset.js.org/schema/preset.schema.json',
-    )
+    expect(schema.$id).toBe('https://preset.js.org/schema/preset.schema.json')
   })
 
   test.each([

@@ -23,7 +23,6 @@ const getSearchOptions = (
       }
     : undefined
 
-
 export interface UseDocsSearchOptions {
   locale?: string
   open: boolean

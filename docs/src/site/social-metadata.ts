@@ -13,7 +13,9 @@ export function getSocialImagePath(entry: DocEntry) {
   return `/og/${[entry.locale, ...path].map(encodeURIComponent).join('/')}.png`
 }
 
-export function createSocialMetadata(options: CreateDocMetadataOptions): Metadata {
+export function createSocialMetadata(
+  options: CreateDocMetadataOptions,
+): Metadata {
   const metadata = createDocMetadata(options)
   const { entry, config } = options
   const agentPath = getAgentPagePath(entry)
@@ -27,7 +29,9 @@ export function createSocialMetadata(options: CreateDocMetadataOptions): Metadat
     ...metadata,
     alternates: {
       ...metadata.alternates,
-      ...(agentPath ? { types: { 'text/markdown': `https://preset.js.org${agentPath}` } } : {}),
+      ...(agentPath
+        ? { types: { 'text/markdown': `https://preset.js.org${agentPath}` } }
+        : {}),
     },
     openGraph: {
       type: 'website',

@@ -10,10 +10,14 @@ import {
   normalizeNavigationPath,
 } from './navigation'
 
-export function DocsSiteLink({ href, className, ...props }: DocsThemeLinkProps) {
+export function DocsSiteLink({
+  href,
+  className,
+  ...props
+}: DocsThemeLinkProps) {
   const pathname = usePathname()
 
-  if (/^https?:\/\//.test(href)) {
+  if (/^https?:\/\//u.test(href)) {
     return (
       <a
         {...props}

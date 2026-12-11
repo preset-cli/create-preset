@@ -1,7 +1,7 @@
 import type { FileChange } from './code-types'
 
 export function codeLines(content: string) {
-  return content.replace(/\n$/, '').split('\n')
+  return content.replace(/\n$/u, '').split('\n')
 }
 
 // Match lines in order, so a removed import does not mark every later line as changed.
@@ -13,9 +13,10 @@ export function changedLines(before: string, after: string) {
   )
   for (let i = left.length - 1; i >= 0; i--) {
     for (let j = right.length - 1; j >= 0; j--) {
-      lengths[i][j] = left[i] === right[j]
-        ? lengths[i + 1][j + 1] + 1
-        : Math.max(lengths[i + 1][j], lengths[i][j + 1])
+      lengths[i][j] =
+        left[i] === right[j]
+          ? lengths[i + 1][j + 1] + 1
+          : Math.max(lengths[i + 1][j], lengths[i][j + 1])
     }
   }
   const removed: number[] = []
@@ -26,7 +27,10 @@ export function changedLines(before: string, after: string) {
     if (i < left.length && j < right.length && left[i] === right[j]) {
       i++
       j++
-    } else if (j < right.length && (i === left.length || lengths[i][j + 1] > lengths[i + 1][j])) {
+    } else if (
+      j < right.length &&
+      (i === left.length || lengths[i][j + 1] > lengths[i + 1][j])
+    ) {
       added.push(j++)
     } else {
       removed.push(i++)
@@ -44,7 +48,11 @@ export function sourceChange(
   const prefix = directory ? `${directory}/` : ''
   if (!path.startsWith(prefix)) return { kind: 'outside', lines: [] }
   const next = output[path.slice(prefix.length)]
-  if (next === undefined) return { kind: 'removed', lines: codeLines(content).map((_, index) => index) }
+  if (next === undefined)
+    return {
+      kind: 'removed',
+      lines: codeLines(content).map((_, index) => index),
+    }
   if (next === content) return { kind: 'unchanged', lines: [] }
   return { kind: 'modified', lines: changedLines(content, next).before }
 }

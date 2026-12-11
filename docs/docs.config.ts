@@ -14,8 +14,7 @@ export const docsConfig = defineDocsConfig({
   content: docsContentConfig,
   site: {
     title: 'Create Preset',
-    description:
-      'Provides the ability to quickly create preset projects.',
+    description: 'Provides the ability to quickly create preset projects.',
     url: 'https://preset.js.org',
   },
   home: {
@@ -52,7 +51,10 @@ export const docsConfig = defineDocsConfig({
       documentPager: { en: 'Document pager', zh: '文档翻页' },
       next: { en: 'Next', zh: '下一篇' },
       previous: { en: 'Previous', zh: '上一篇' },
-      openSectionNavigation: { en: 'Open section navigation', zh: '打开章节导航' },
+      openSectionNavigation: {
+        en: 'Open section navigation',
+        zh: '打开章节导航',
+      },
       openSiteNavigation: { en: 'Open site navigation', zh: '打开网站导航' },
       primaryNavigation: { en: 'Primary navigation', zh: '主导航' },
       sections: { en: 'Sections', zh: '章节' },

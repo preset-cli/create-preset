@@ -68,7 +68,13 @@ export default async function DocsRoutePage({
   }
 
   if (resolution.kind === 'page' && getAgentPagePath(resolution.entry)) {
-    return <AgentDocsPage config={docsConfig} entry={resolution.entry} source={source} />
+    return (
+      <AgentDocsPage
+        config={docsConfig}
+        entry={resolution.entry}
+        source={source}
+      />
+    )
   }
 
   return DocsPage({

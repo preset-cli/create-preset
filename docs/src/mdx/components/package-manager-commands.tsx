@@ -11,10 +11,12 @@ export const PackageManagerCommands = async ({
   mode?: keyof typeof commands
   locale?: Locale
 }) => {
-  const highlightedCommands = await Promise.all(commands[mode].map(async (item) => ({
-    ...item,
-    highlighted: await highlightCommand(item.command),
-  })))
+  const highlightedCommands = await Promise.all(
+    commands[mode].map(async (item) => ({
+      ...item,
+      highlighted: await highlightCommand(item.command),
+    })),
+  )
 
   return (
     <Tabs defaultValue="pnpm" className="not-prose my-4 min-w-0">

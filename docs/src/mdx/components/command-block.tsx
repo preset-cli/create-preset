@@ -10,7 +10,10 @@ export interface HighlightedCommand {
   lines: { text: string; light?: string; dark?: string }[][]
 }
 
-export const CommandBlock = ({ command, locale = 'en' }: {
+export const CommandBlock = ({
+  command,
+  locale = 'en',
+}: {
   command: HighlightedCommand
   locale?: Locale
 }) => {
@@ -30,7 +33,17 @@ export const CommandBlock = ({ command, locale = 'en' }: {
           <span key={index}>
             {index > 0 && '\n'}
             {line.map((token, tokenIndex) => (
-              <span key={tokenIndex} style={{ color: token.light, '--shiki-dark': token.dark } as CSSProperties}>{token.text}</span>
+              <span
+                key={tokenIndex}
+                style={
+                  {
+                    color: token.light,
+                    '--shiki-dark': token.dark,
+                  } as CSSProperties
+                }
+              >
+                {token.text}
+              </span>
             ))}
           </span>
         ))}

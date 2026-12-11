@@ -1,6 +1,11 @@
 import type { HighlightedCommand } from '@/mdx/components/command-block'
 
-export type FileChange = 'unchanged' | 'modified' | 'added' | 'removed' | 'outside'
+export type FileChange =
+  | 'unchanged'
+  | 'modified'
+  | 'added'
+  | 'removed'
+  | 'outside'
 
 export interface CodeToken {
   text: string

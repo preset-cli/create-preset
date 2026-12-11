@@ -24,7 +24,7 @@ export const headerNavigation = [
 ]
 
 export const normalizeNavigationPath = (href: string) => {
-  const segments = href.split(/[?#]/, 1)[0].split('/').filter(Boolean)
+  const segments = href.split(/[?#]/u, 1)[0].split('/').filter(Boolean)
 
   if (segments[0] in docsContentConfig.locales) {
     segments.shift()

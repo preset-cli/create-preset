@@ -8,8 +8,11 @@ export type Messages = typeof en
 const messages = { en, zh } satisfies Record<Locale, Messages>
 
 export const resolveLocale = (locale?: string): Locale => {
-  const language = locale?.toLowerCase().split(/[-_]/)[0] ?? defaultLocale
-  return Object.hasOwn(messages, language) ? language as Locale : defaultLocale
+  const language = locale?.toLowerCase().split(/[-_]/u)[0] ?? defaultLocale
+  return Object.hasOwn(messages, language)
+    ? (language as Locale)
+    : defaultLocale
 }
 
-export const getMessages = (locale?: string): Messages => messages[resolveLocale(locale)]
+export const getMessages = (locale?: string): Messages =>
+  messages[resolveLocale(locale)]

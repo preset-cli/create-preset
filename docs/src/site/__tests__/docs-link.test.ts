@@ -49,8 +49,8 @@ describe('header navigation', () => {
         ),
       )
 
-      expect(html.match(/aria-current="page"/g)).toHaveLength(1)
-      const presetLink = html.match(/<a\b[^>]*>Preset configs<\/a>/)?.[0]
+      expect(html.match(/aria-current="page"/gu)).toHaveLength(1)
+      const presetLink = html.match(/<a\b[^>]*>Preset configs<\/a>/u)?.[0]
       expect(presetLink).toContain(`href="${locale}/guide/preset-configs"`)
       expect(presetLink).toContain('aria-current="page"')
     },
@@ -78,8 +78,8 @@ describe('header navigation', () => {
       ),
     )
 
-    expect(html.match(/aria-current="page"/g)).toHaveLength(1)
-    expect(html).toMatch(/aria-current="page"[^>]*>简体中文/)
+    expect(html.match(/aria-current="page"/gu)).toHaveLength(1)
+    expect(html).toMatch(/aria-current="page"[^>]*>简体中文/u)
   })
 
   test('opens the changelog in a separate browsing context', () => {

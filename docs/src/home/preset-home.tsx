@@ -5,12 +5,16 @@ import {
   type DocsSource,
   type NormalizedDocsConfig,
 } from '@blackwork/docs'
-import {
-  createHomeData,
-  DefaultDocsHeader,
-} from '@blackwork/docs/theme'
+import { createHomeData, DefaultDocsHeader } from '@blackwork/docs/theme'
 import { Button, Card, CardContent, CardHeader } from 'blackwork/rsc'
-import { Boxes, Zap, Terminal, Layers, SlidersHorizontal, KeyRound } from 'lucide-react'
+import {
+  Boxes,
+  Zap,
+  Terminal,
+  Layers,
+  SlidersHorizontal,
+  KeyRound,
+} from 'lucide-react'
 import Link from 'next/link'
 import { DocsHeaderSearchAction } from '@/search/docs-search'
 import { PackageManagerCommands } from '@/mdx/components/package-manager-commands'
@@ -50,12 +54,11 @@ export const PresetHome = ({
   const startLink = (large = false) => (
     <Button
       asChild
-      variant={config.theme.appearance === 'glass' ? 'glass-primary' : 'default'}
+      variant={
+        config.theme.appearance === 'glass' ? 'glass-primary' : 'default'
+      }
       size="lg"
-      className={cn(
-        'rounded-full',
-        large ? 'h-12 w-60 text-xl' : 'h-10 w-30',
-      )}
+      className={cn('rounded-full', large ? 'h-12 w-60 text-xl' : 'h-10 w-30')}
     >
       <Link href={home.primaryAction.href}>{home.primaryAction.label}</Link>
     </Button>
@@ -95,29 +98,70 @@ export const PresetHome = ({
         data-pagefind-body=""
       >
         <span hidden data-pagefind-filter={`locale:${entry.locale}`} />
-        <section className={styles.hero} aria-labelledby="home-title" data-docs-region="home-hero">
+        <section
+          className={styles.hero}
+          aria-labelledby="home-title"
+          data-docs-region="home-hero"
+        >
           <div className={styles.heroInner}>
             <div>
               <div className={styles.brand}>
-                <img src="/logo-compact.svg" alt={copy.logo} width={858} height={623} className="h-auto w-12" fetchPriority="high" />
+                <img
+                  src="/logo-compact.svg"
+                  alt={copy.logo}
+                  width={858}
+                  height={623}
+                  className="h-auto w-12"
+                  fetchPriority="high"
+                />
                 <span>{home.title}</span>
                 <span className={styles.brandRule} aria-hidden="true" />
                 <span className={styles.brandNote}>{copy.hero.brandNote}</span>
               </div>
               <h1 id="home-title" className={styles.title}>
-                {copy.hero.title}<br /><span>{copy.hero.question} <span className="inline-block">{copy.hero.answer}</span></span>
+                {copy.hero.title}
+                <br />
+                <span>
+                  {copy.hero.question}{' '}
+                  <span className="inline-block">{copy.hero.answer}</span>
+                </span>
               </h1>
-              <p className={styles.description}>
-                {copy.hero.description}
-              </p>
+              <p className={styles.description}>{copy.hero.description}</p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg"><a href="#scenarios">{copy.hero.bestPractices} <span aria-hidden="true">↓</span></a></Button>
-                <Button asChild variant="outline" size="lg"><Link href={home.primaryAction.href}>{home.primaryAction.label}</Link></Button>
+                <Button asChild size="lg">
+                  <a href="#scenarios">
+                    {copy.hero.bestPractices} <span aria-hidden="true">↓</span>
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link href={home.primaryAction.href}>
+                    {home.primaryAction.label}
+                  </Link>
+                </Button>
               </div>
               <div className={styles.heroMeta}>
-                {badge && <a href={badge.href} target="_blank" rel="noreferrer" className={styles.badgeLink}><img src={badge.src} alt={badge.alt} width={100} height={20} className="h-5 w-auto" /></a>}
-                <Link href={examplesHref}>{examples.all} <span aria-hidden="true">↗</span></Link>
-                <a href={githubUrl} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                {badge && (
+                  <a
+                    href={badge.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.badgeLink}
+                  >
+                    <img
+                      src={badge.src}
+                      alt={badge.alt}
+                      width={100}
+                      height={20}
+                      className="h-5 w-auto"
+                    />
+                  </a>
+                )}
+                <Link href={examplesHref}>
+                  {examples.all} <span aria-hidden="true">↗</span>
+                </Link>
+                <a href={githubUrl} target="_blank" rel="noreferrer">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
                 <CopyAgentPrompt locale={locale} />
               </div>
             </div>
@@ -141,7 +185,11 @@ export const PresetHome = ({
                       <CardHeader>
                         <div className="flex items-center gap-3">
                           <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-                            <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                            <Icon
+                              size={20}
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
                           </div>
                           <h2 className="text-balance text-base font-semibold">
                             {feature.title}

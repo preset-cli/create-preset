@@ -16,8 +16,6 @@ import { cn } from '@/utils/class-name'
 import { useDocsSearch } from './use-docs-search'
 import type { DocsThemeHeaderActionsProps } from '@blackwork/docs/theme'
 
-
-
 const resolveSearchLocale = (
   localeLinks: DocsThemeHeaderActionsProps['localeLinks'],
 ) => localeLinks?.find((item) => item.current)?.locale
