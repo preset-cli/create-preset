@@ -34,6 +34,8 @@
     "node": ">=14.0.0"
   },
   "scripts": {
+    "lint": "basslint",
+    "lint:fix": "basslint --fix",
     "build": "node scripts/build.js",
     "build:rust": "cargo build --release",
     "test": "cargo test",
@@ -45,6 +47,7 @@
     "lint:docs": "pnpm --dir docs lint"
   },
   "devDependencies": {
+    "@bassist/lint": "0.1.0",
     "@semantic-release/commit-analyzer": "13.0.1",
     "@semantic-release/release-notes-generator": "14.1.1",
     "conventional-changelog-conventionalcommits": "8.0.0",
