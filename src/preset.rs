@@ -196,7 +196,7 @@ fn validate_plan(plan: &PresetPlan, remote: bool) -> Result<()> {
             .iter()
             .map(|path| safe_relative_path(path, "excluded path", false))
             .collect::<Result<Vec<_>>>()?;
-        // 显式选区不能被后续文件操作绕过，也不能重新写入已排除的文件。
+        // File operations must stay within the explicit selection and leave excluded files untouched.
         for path in plan
             .write
             .iter()
@@ -286,7 +286,7 @@ pub fn override_include(plan: &mut PresetPlan, include: Vec<String>) -> Result<(
     if !include.is_empty() {
         plan.include = Some(include);
     }
-    // 来源已经验证；此处重新验证 CLI 覆盖后的路径和操作总数。
+    // The source is already valid. Recheck paths and the operation count after applying CLI overrides.
     validate_plan(plan, false)
 }
 

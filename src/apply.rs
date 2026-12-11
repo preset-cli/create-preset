@@ -38,7 +38,7 @@ pub fn resolve_target(cwd: &Path, target: &str) -> Result<PathBuf> {
     Ok(root)
 }
 
-// 每次检查完整父路径，拒绝目标本身及中间目录中的软链。
+// Check every path component each time to reject symlinks in both the target and its ancestors.
 fn validate_directories(path: &Path) -> Result<()> {
     let mut current = PathBuf::new();
     for component in path.components() {
@@ -209,7 +209,7 @@ impl AdditionTransaction {
             .ok_or_else(|| PresetError::ValidationError("Missing target parent".to_string()))?;
         self.ensure_directory(parent)?;
         let mut input = File::open(source)?;
-        // 先完整写入同目录临时文件，再无覆盖发布；晚到的同名文件也不能被覆盖。
+        // Finish writing to a sibling temporary file first, then install it without overwriting a file created in the meantime.
         let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
         std::io::copy(&mut input, &mut temporary)?;
         temporary.flush()?;

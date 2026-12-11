@@ -529,7 +529,7 @@ fn apply_adds_files_skips_identical_and_preserves_unrelated_content() {
         fs::read_to_string(fixture.cwd.join("unrelated")).unwrap(),
         "local"
     );
-    // apply 不以目标目录名重写 package.json。
+    // The apply command preserves the package name even when the target directory has a different name.
     assert_eq!(read_json(&fixture.cwd.join("package.json"))["name"], "old");
     assert!(config.exists());
     assert!(!fixture.cwd.join("pnpm-lock.yaml").exists());

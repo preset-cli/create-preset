@@ -22,7 +22,7 @@ pub fn apply_command(
     override_include(&mut preset, include)?;
     let cwd = std::fs::canonicalize(std::env::current_dir()?)?;
     let root = resolve_target(&cwd, &target)?;
-    // dry-run 也要生成实际文件以检查冲突，临时结果始终放在目标目录之外。
+    // Even a dry run needs generated files to detect conflicts. Keep them outside the target directory.
     let temporary = tempfile::tempdir()?;
     let staged = temporary.path().join("output");
     materialize_preset_plan(&preset, &staged)?;
