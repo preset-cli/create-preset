@@ -1,4 +1,5 @@
 {
+  "applyJsonChoices": ["保留現有檔案", "按鍵合併（同名值及陣列採用預設）", "取消本次套用"],
   "appDescription": "使用官方腳手架和聲明式 Preset 建立專案。",
   "errorLabel": "錯誤：",
   "configError": "設定錯誤",

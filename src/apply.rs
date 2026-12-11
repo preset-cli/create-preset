@@ -6,15 +6,89 @@ use std::path::{Component, Path, PathBuf};
 
 #[derive(Debug, Serialize)]
 pub struct Conflict {
-    path: PathBuf,
+    pub path: PathBuf,
     reason: String,
 }
 
 #[derive(Debug, Serialize)]
 pub struct ApplyPlan {
+    #[serde(skip)]
+    pub updates: Vec<Update>,
     pub add: Vec<PathBuf>,
     pub skip: Vec<PathBuf>,
     pub conflicts: Vec<Conflict>,
+}
+
+#[derive(Debug)]
+pub struct Update {
+    pub path: PathBuf,
+    before: String,
+    after: String,
+}
+
+fn regular(path: &Path) -> Result<fs::Metadata> {
+    validate_directories(path.parent().unwrap())?;
+    let meta = fs::symlink_metadata(path)?;
+    if !meta.is_file() {
+        return Err(PresetError::ValidationError(format!(
+            "Expected regular file: {}",
+            path.display()
+        )));
+    }
+    Ok(meta)
+}
+
+pub fn propose_update(staged: &Path, root: &Path, path: &Path) -> Option<Update> {
+    if !matches!(path.extension()?.to_str()?, "json" | "jsonc") {
+        return None;
+    }
+    let destination = root.join(path);
+    let _meta = regular(&destination).ok()?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if (_meta.permissions().mode() ^ fs::metadata(staged.join(path)).ok()?.permissions().mode())
+            & 0o111
+            != 0
+        {
+            return None;
+        }
+    }
+    let before = fs::read_to_string(destination).ok()?;
+    let after = crate::json_merge::merged(&before, &fs::read_to_string(staged.join(path)).ok()?)?;
+    Some(Update {
+        path: path.into(),
+        before,
+        after,
+    })
+}
+
+impl Update {
+    pub fn unchanged(&self) -> bool {
+        self.before == self.after
+    }
+
+    fn publish(&self, root: &Path, reverse: bool) -> Result<()> {
+        let dest = root.join(&self.path);
+        let meta = regular(&dest)?;
+        let (expected, new) = if reverse {
+            (&self.after, &self.before)
+        } else {
+            (&self.before, &self.after)
+        };
+        let mut temp = tempfile::NamedTempFile::new_in(dest.parent().unwrap())?;
+        temp.write_all(new.as_bytes())?;
+        temp.as_file().set_permissions(meta.permissions())?;
+        regular(&dest)?;
+        if fs::read_to_string(&dest)? != *expected {
+            return Err(PresetError::ValidationError(format!(
+                "File changed during apply: {}",
+                dest.display()
+            )));
+        }
+        temp.persist(dest).map_err(|err| err.error)?;
+        Ok(())
+    }
 }
 
 pub fn resolve_target(cwd: &Path, target: &str) -> Result<PathBuf> {
@@ -138,6 +212,7 @@ pub fn plan_apply(staged: &Path, root: &Path) -> Result<ApplyPlan> {
         ));
     }
     let mut plan = ApplyPlan {
+        updates: Vec::new(),
         add: Vec::new(),
         skip: Vec::new(),
         conflicts: Vec::new(),
@@ -294,6 +369,20 @@ pub fn publish_additions(staged: &Path, root: &Path, plan: &ApplyPlan) -> Result
                 Ok(()) => Err(error),
                 Err(rollback) => Err(PresetError::IoError(format!("{}; {}", error, rollback))),
             };
+        }
+    }
+    for (index, update) in plan.updates.iter().enumerate() {
+        if let Err(error) = update.publish(root, false) {
+            let mut errors = vec![error.to_string()];
+            for previous in plan.updates[..index].iter().rev() {
+                if let Err(err) = previous.publish(root, true) {
+                    errors.push(err.to_string());
+                }
+            }
+            if let Err(err) = transaction.rollback() {
+                errors.push(err.to_string());
+            }
+            return Err(PresetError::IoError(errors.join("; ")));
         }
     }
     transaction.active = false;

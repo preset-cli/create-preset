@@ -12,6 +12,7 @@ pub enum Locale {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Messages {
+    pub apply_json_choices: [String; 3],
     pub app_description: String,
     pub error_label: String,
     pub config_error: String,

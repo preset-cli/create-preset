@@ -1,4 +1,5 @@
 {
+  "applyJsonChoices": ["Keep existing file", "Merge objects (preset wins on conflicting values, including arrays)", "Cancel apply"],
   "appDescription": "Create projects with official generators and declarative presets.",
   "errorLabel": "Error:",
   "configError": "Config error",

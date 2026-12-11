@@ -8,6 +8,7 @@ mod download;
 mod error;
 mod generator;
 mod i18n;
+mod json_merge;
 mod preset;
 mod process;
 mod target;
