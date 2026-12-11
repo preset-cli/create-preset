@@ -19,17 +19,6 @@ description: Review code changes for correctness and edge cases.
 Read the diff. Report concrete problems with file references.
 ```
 
-#### skills/writing/SKILL.md
-
-```
----
-name: writing
-description: Edit project documentation for clarity.
----
-
-Use short, direct sentences. Keep commands and API names accurate.
-```
-
 #### skills/testing/SKILL.md
 
 ```
@@ -39,6 +28,17 @@ description: Check changed behavior with focused tests.
 ---
 
 Read the project test commands. Cover the changed behavior and failure paths.
+```
+
+#### skills/writing/SKILL.md
+
+```
+---
+name: writing
+description: Edit project documentation for clarity.
+---
+
+Use short, direct sentences. Keep commands and API names accurate.
 ```
 
 ### All skills
@@ -52,11 +52,11 @@ pnpm create preset init .agents/skills --from ./presets/skills.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
   "source": {
-    "repo": "https://github.com/example/team-resources.git",
-    "directory": "skills"
-  }
+    "directory": "skills",
+    "repo": "https://github.com/example/team-resources.git"
+  },
+  "version": 1
 }
 ```
 
@@ -73,17 +73,6 @@ description: Review code changes for correctness and edge cases.
 Read the diff. Report concrete problems with file references.
 ```
 
-#### writing/SKILL.md
-
-```
----
-name: writing
-description: Edit project documentation for clarity.
----
-
-Use short, direct sentences. Keep commands and API names accurate.
-```
-
 #### testing/SKILL.md
 
 ```
@@ -93,6 +82,17 @@ description: Check changed behavior with focused tests.
 ---
 
 Read the project test commands. Cover the changed behavior and failure paths.
+```
+
+#### writing/SKILL.md
+
+```
+---
+name: writing
+description: Edit project documentation for clarity.
+---
+
+Use short, direct sentences. Keep commands and API names accurate.
 ```
 
 ### Without testing
@@ -106,14 +106,14 @@ pnpm create preset init .agents/skills --from ./presets/skills-without-testing.j
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/team-resources.git",
-    "directory": "skills"
-  },
   "exclude": [
     "testing"
-  ]
+  ],
+  "source": {
+    "directory": "skills",
+    "repo": "https://github.com/example/team-resources.git"
+  },
+  "version": 1
 }
 ```
 

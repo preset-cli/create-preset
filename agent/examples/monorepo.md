@@ -8,14 +8,6 @@ The config below handles those steps together: take files from `apps/docs`, excl
 
 ### Source files
 
-#### apps/docs/src/page.ts
-
-```
-import { Button } from '@example/ui'
-
-export const action = Button({ label: 'Get started' })
-```
-
 #### apps/docs/package.json
 
 ```json
@@ -33,6 +25,14 @@ export const action = Button({ label: 'Get started' })
 
 ```
 // Tests used while maintaining this starter.
+```
+
+#### apps/docs/src/page.ts
+
+```
+import { Button } from '@example/ui'
+
+export const action = Button({ label: 'Get started' })
 ```
 
 #### packages/ui/package.json
@@ -63,11 +63,6 @@ pnpm create preset init my-docs --from ./presets/docs.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/product.git",
-    "directory": "apps/docs"
-  },
   "exclude": [
     "src/__tests__"
   ],
@@ -76,19 +71,16 @@ pnpm create preset init my-docs --from ./presets/docs.json
     "workspaceVersions": {
       "@example/ui": "1.2.3"
     }
-  }
+  },
+  "source": {
+    "directory": "apps/docs",
+    "repo": "https://github.com/example/product.git"
+  },
+  "version": 1
 }
 ```
 
 #### Output directory: my-docs
-
-#### src/page.ts
-
-```
-import { Button } from '@example/ui'
-
-export const action = Button({ label: 'Get started' })
-```
 
 #### package.json
 
@@ -101,6 +93,14 @@ export const action = Button({ label: 'Get started' })
     "@example/ui": "1.2.3"
   }
 }
+```
+
+#### src/page.ts
+
+```
+import { Button } from '@example/ui'
+
+export const action = Button({ label: 'Get started' })
 ```
 
 ## Subdirectory and file exclusions

@@ -6,16 +6,10 @@ After cloning a service starter, there are often demo files to remove, a README 
 
 ### Source files
 
-#### index.js
+#### .env.example
 
 ```
-console.log('Service ready')
-```
-
-#### demo.js
-
-```
-console.log('Sample data')
+APP_LABEL=Starter
 ```
 
 #### README.md
@@ -26,10 +20,16 @@ console.log('Sample data')
 A template with sample data.
 ```
 
-#### .env.example
+#### demo.js
 
 ```
-APP_LABEL=Starter
+console.log('Sample data')
+```
+
+#### index.js
+
+```
+console.log('Service ready')
 ```
 
 #### package.json
@@ -57,30 +57,8 @@ pnpm create preset init my-service --from ./presets/service.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/service-starter.git",
-    "directory": ""
-  },
   "exclude": [
     "demo.js"
-  ],
-  "write": [
-    {
-      "path": "README.md",
-      "lines": [
-        "# Team service",
-        "",
-        "Run `npm start` to start the service."
-      ]
-    }
-  ],
-  "replace": [
-    {
-      "path": ".env.example",
-      "from": "APP_LABEL=Starter",
-      "to": "APP_LABEL=Team"
-    }
   ],
   "json": [
     {
@@ -91,16 +69,38 @@ pnpm create preset init my-service --from ./presets/service.json
         }
       }
     }
+  ],
+  "replace": [
+    {
+      "from": "APP_LABEL=Starter",
+      "path": ".env.example",
+      "to": "APP_LABEL=Team"
+    }
+  ],
+  "source": {
+    "directory": "",
+    "repo": "https://github.com/example/service-starter.git"
+  },
+  "version": 1,
+  "write": [
+    {
+      "lines": [
+        "# Team service",
+        "",
+        "Run `npm start` to start the service."
+      ],
+      "path": "README.md"
+    }
   ]
 }
 ```
 
 #### Output directory: my-service
 
-#### index.js
+#### .env.example
 
 ```
-console.log('Service ready')
+APP_LABEL=Team
 ```
 
 #### README.md
@@ -111,10 +111,10 @@ console.log('Service ready')
 Run `npm start` to start the service.
 ```
 
-#### .env.example
+#### index.js
 
 ```
-APP_LABEL=Team
+console.log('Service ready')
 ```
 
 #### package.json

@@ -8,13 +8,14 @@ Keep the complete source, including analytics, and add a config that removes it 
 
 ### Source files
 
-#### starter/src/main.ts
+#### starter/package.json
 
-```
-import { track } from './analytics'
-
-track('app-started')
-console.log('Hello')
+```json
+{
+  "name": "app-starter",
+  "version": "1.0.0",
+  "private": true
+}
 ```
 
 #### starter/src/analytics.ts
@@ -25,14 +26,13 @@ export function track(event: string) {
 }
 ```
 
-#### starter/package.json
+#### starter/src/main.ts
 
-```json
-{
-  "name": "app-starter",
-  "version": "1.0.0",
-  "private": true
-}
+```
+import { track } from './analytics'
+
+track('app-started')
+console.log('Hello')
 ```
 
 ### Basic
@@ -46,31 +46,25 @@ pnpm create preset init my-basic-app --from ./presets/basic.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/app-starter.git",
-    "directory": "starter"
-  },
   "exclude": [
     "src/analytics.ts"
   ],
   "replace": [
     {
-      "path": "src/main.ts",
       "from": "import { track } from './analytics'\n\ntrack('app-started')\n",
+      "path": "src/main.ts",
       "to": ""
     }
-  ]
+  ],
+  "source": {
+    "directory": "starter",
+    "repo": "https://github.com/example/app-starter.git"
+  },
+  "version": 1
 }
 ```
 
 #### Output directory: my-basic-app
-
-#### src/main.ts
-
-```
-console.log('Hello')
-```
 
 #### package.json
 
@@ -80,6 +74,12 @@ console.log('Hello')
   "version": "1.0.0",
   "private": true
 }
+```
+
+#### src/main.ts
+
+```
+console.log('Hello')
 ```
 
 ### Team
@@ -93,23 +93,24 @@ pnpm create preset init my-team-app --from ./presets/team.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
   "source": {
-    "repo": "https://github.com/example/app-starter.git",
-    "directory": "starter"
-  }
+    "directory": "starter",
+    "repo": "https://github.com/example/app-starter.git"
+  },
+  "version": 1
 }
 ```
 
 #### Output directory: my-team-app
 
-#### src/main.ts
+#### package.json
 
-```
-import { track } from './analytics'
-
-track('app-started')
-console.log('Hello')
+```json
+{
+  "name": "my-team-app",
+  "version": "1.0.0",
+  "private": true
+}
 ```
 
 #### src/analytics.ts
@@ -120,14 +121,13 @@ export function track(event: string) {
 }
 ```
 
-#### package.json
+#### src/main.ts
 
-```json
-{
-  "name": "my-team-app",
-  "version": "1.0.0",
-  "private": true
-}
+```
+import { track } from './analytics'
+
+track('app-started')
+console.log('Hello')
 ```
 
 ## Template differences

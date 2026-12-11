@@ -155,13 +155,14 @@ Keep the complete source, including analytics, and add a config that removes it 
 
 ### Source files
 
-#### starter/src/main.ts
+#### starter/package.json
 
-```
-import { track } from './analytics'
-
-track('app-started')
-console.log('Hello')
+```json
+{
+  "name": "app-starter",
+  "version": "1.0.0",
+  "private": true
+}
 ```
 
 #### starter/src/analytics.ts
@@ -172,14 +173,13 @@ export function track(event: string) {
 }
 ```
 
-#### starter/package.json
+#### starter/src/main.ts
 
-```json
-{
-  "name": "app-starter",
-  "version": "1.0.0",
-  "private": true
-}
+```
+import { track } from './analytics'
+
+track('app-started')
+console.log('Hello')
 ```
 
 ### Basic
@@ -193,31 +193,25 @@ pnpm create preset init my-basic-app --from ./presets/basic.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/app-starter.git",
-    "directory": "starter"
-  },
   "exclude": [
     "src/analytics.ts"
   ],
   "replace": [
     {
-      "path": "src/main.ts",
       "from": "import { track } from './analytics'\n\ntrack('app-started')\n",
+      "path": "src/main.ts",
       "to": ""
     }
-  ]
+  ],
+  "source": {
+    "directory": "starter",
+    "repo": "https://github.com/example/app-starter.git"
+  },
+  "version": 1
 }
 ```
 
 #### Output directory: my-basic-app
-
-#### src/main.ts
-
-```
-console.log('Hello')
-```
 
 #### package.json
 
@@ -227,6 +221,12 @@ console.log('Hello')
   "version": "1.0.0",
   "private": true
 }
+```
+
+#### src/main.ts
+
+```
+console.log('Hello')
 ```
 
 ### Team
@@ -240,23 +240,24 @@ pnpm create preset init my-team-app --from ./presets/team.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
   "source": {
-    "repo": "https://github.com/example/app-starter.git",
-    "directory": "starter"
-  }
+    "directory": "starter",
+    "repo": "https://github.com/example/app-starter.git"
+  },
+  "version": 1
 }
 ```
 
 #### Output directory: my-team-app
 
-#### src/main.ts
+#### package.json
 
-```
-import { track } from './analytics'
-
-track('app-started')
-console.log('Hello')
+```json
+{
+  "name": "my-team-app",
+  "version": "1.0.0",
+  "private": true
+}
 ```
 
 #### src/analytics.ts
@@ -267,14 +268,13 @@ export function track(event: string) {
 }
 ```
 
-#### package.json
+#### src/main.ts
 
-```json
-{
-  "name": "my-team-app",
-  "version": "1.0.0",
-  "private": true
-}
+```
+import { track } from './analytics'
+
+track('app-started')
+console.log('Hello')
 ```
 
 ## Template differences
@@ -364,17 +364,6 @@ description: Review code changes for correctness and edge cases.
 Read the diff. Report concrete problems with file references.
 ```
 
-#### skills/writing/SKILL.md
-
-```
----
-name: writing
-description: Edit project documentation for clarity.
----
-
-Use short, direct sentences. Keep commands and API names accurate.
-```
-
 #### skills/testing/SKILL.md
 
 ```
@@ -384,6 +373,17 @@ description: Check changed behavior with focused tests.
 ---
 
 Read the project test commands. Cover the changed behavior and failure paths.
+```
+
+#### skills/writing/SKILL.md
+
+```
+---
+name: writing
+description: Edit project documentation for clarity.
+---
+
+Use short, direct sentences. Keep commands and API names accurate.
 ```
 
 ### All skills
@@ -397,11 +397,11 @@ pnpm create preset init .agents/skills --from ./presets/skills.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
   "source": {
-    "repo": "https://github.com/example/team-resources.git",
-    "directory": "skills"
-  }
+    "directory": "skills",
+    "repo": "https://github.com/example/team-resources.git"
+  },
+  "version": 1
 }
 ```
 
@@ -418,17 +418,6 @@ description: Review code changes for correctness and edge cases.
 Read the diff. Report concrete problems with file references.
 ```
 
-#### writing/SKILL.md
-
-```
----
-name: writing
-description: Edit project documentation for clarity.
----
-
-Use short, direct sentences. Keep commands and API names accurate.
-```
-
 #### testing/SKILL.md
 
 ```
@@ -438,6 +427,17 @@ description: Check changed behavior with focused tests.
 ---
 
 Read the project test commands. Cover the changed behavior and failure paths.
+```
+
+#### writing/SKILL.md
+
+```
+---
+name: writing
+description: Edit project documentation for clarity.
+---
+
+Use short, direct sentences. Keep commands and API names accurate.
 ```
 
 ### Without testing
@@ -451,14 +451,14 @@ pnpm create preset init .agents/skills --from ./presets/skills-without-testing.j
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/team-resources.git",
-    "directory": "skills"
-  },
   "exclude": [
     "testing"
-  ]
+  ],
+  "source": {
+    "directory": "skills",
+    "repo": "https://github.com/example/team-resources.git"
+  },
+  "version": 1
 }
 ```
 
@@ -617,14 +617,6 @@ The config below handles those steps together: take files from `apps/docs`, excl
 
 ### Source files
 
-#### apps/docs/src/page.ts
-
-```
-import { Button } from '@example/ui'
-
-export const action = Button({ label: 'Get started' })
-```
-
 #### apps/docs/package.json
 
 ```json
@@ -642,6 +634,14 @@ export const action = Button({ label: 'Get started' })
 
 ```
 // Tests used while maintaining this starter.
+```
+
+#### apps/docs/src/page.ts
+
+```
+import { Button } from '@example/ui'
+
+export const action = Button({ label: 'Get started' })
 ```
 
 #### packages/ui/package.json
@@ -672,11 +672,6 @@ pnpm create preset init my-docs --from ./presets/docs.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/product.git",
-    "directory": "apps/docs"
-  },
   "exclude": [
     "src/__tests__"
   ],
@@ -685,19 +680,16 @@ pnpm create preset init my-docs --from ./presets/docs.json
     "workspaceVersions": {
       "@example/ui": "1.2.3"
     }
-  }
+  },
+  "source": {
+    "directory": "apps/docs",
+    "repo": "https://github.com/example/product.git"
+  },
+  "version": 1
 }
 ```
 
 #### Output directory: my-docs
-
-#### src/page.ts
-
-```
-import { Button } from '@example/ui'
-
-export const action = Button({ label: 'Get started' })
-```
 
 #### package.json
 
@@ -710,6 +702,14 @@ export const action = Button({ label: 'Get started' })
     "@example/ui": "1.2.3"
   }
 }
+```
+
+#### src/page.ts
+
+```
+import { Button } from '@example/ui'
+
+export const action = Button({ label: 'Get started' })
 ```
 
 ## Subdirectory and file exclusions
@@ -882,16 +882,10 @@ After cloning a service starter, there are often demo files to remove, a README 
 
 ### Source files
 
-#### index.js
+#### .env.example
 
 ```
-console.log('Service ready')
-```
-
-#### demo.js
-
-```
-console.log('Sample data')
+APP_LABEL=Starter
 ```
 
 #### README.md
@@ -902,10 +896,16 @@ console.log('Sample data')
 A template with sample data.
 ```
 
-#### .env.example
+#### demo.js
 
 ```
-APP_LABEL=Starter
+console.log('Sample data')
+```
+
+#### index.js
+
+```
+console.log('Service ready')
 ```
 
 #### package.json
@@ -933,30 +933,8 @@ pnpm create preset init my-service --from ./presets/service.json
 ```json
 {
   "$schema": "https://preset.js.org/schema/preset.schema.json",
-  "version": 1,
-  "source": {
-    "repo": "https://github.com/example/service-starter.git",
-    "directory": ""
-  },
   "exclude": [
     "demo.js"
-  ],
-  "write": [
-    {
-      "path": "README.md",
-      "lines": [
-        "# Team service",
-        "",
-        "Run `npm start` to start the service."
-      ]
-    }
-  ],
-  "replace": [
-    {
-      "path": ".env.example",
-      "from": "APP_LABEL=Starter",
-      "to": "APP_LABEL=Team"
-    }
   ],
   "json": [
     {
@@ -967,16 +945,38 @@ pnpm create preset init my-service --from ./presets/service.json
         }
       }
     }
+  ],
+  "replace": [
+    {
+      "from": "APP_LABEL=Starter",
+      "path": ".env.example",
+      "to": "APP_LABEL=Team"
+    }
+  ],
+  "source": {
+    "directory": "",
+    "repo": "https://github.com/example/service-starter.git"
+  },
+  "version": 1,
+  "write": [
+    {
+      "lines": [
+        "# Team service",
+        "",
+        "Run `npm start` to start the service."
+      ],
+      "path": "README.md"
+    }
   ]
 }
 ```
 
 #### Output directory: my-service
 
-#### index.js
+#### .env.example
 
 ```
-console.log('Service ready')
+APP_LABEL=Team
 ```
 
 #### README.md
@@ -987,10 +987,10 @@ console.log('Service ready')
 Run `npm start` to start the service.
 ```
 
-#### .env.example
+#### index.js
 
 ```
-APP_LABEL=Team
+console.log('Service ready')
 ```
 
 #### package.json
@@ -1154,7 +1154,7 @@ preset apply .agents/skills --from ./skills.json
 
 `apply` accepts a local/remote JSON config or a registered private preset backed by a config. It adds missing files, skips identical files, and reports differing content or file types as conflicts before writing anything. On Unix, executable permission differences also count as conflicts. Unrelated files remain intact, and `package.json.name` is not automatically rewritten. Empty directories alone are not installed.
 
-The command prints JSON with `add`, `skip`, and `conflicts`; conflicts produce a nonzero exit status in both normal and dry-run modes. `apply` has no `--yes` or overwrite mode. It rejects symbolic links along destination paths and does not follow them when publishing files. It does not synchronize deletions or automatically update modified files.
+For regular `.json` and `.jsonc` files containing objects, the interactive prompt offers **Keep existing file** (default), **Merge objects**, or **Cancel apply**. Merge recursively adds keys and takes the preset value for overlapping leaves, including entire arrays. Target-only keys and their comments remain. Files already containing the preset values are skipped. All choices are collected before writing. Dry runs and noninteractive runs never prompt. Unresolved conflicts produce a nonzero exit status without target changes. The JSON report lists `add`, `skip`, `merge`, and `conflicts`. Symbolic links, file type changes, and executable permission conflicts cannot be merged.
 
 Unlike `init --dry-run`, `apply --dry-run` clones the source and runs configured transformations in temporary storage to compare actual files. It may query npm if workspace resolution is enabled, but does not create target directories or modify target files. Normal publication errors roll back this run's additions. Recovery failures report retained paths; forced termination or a system crash can leave partial additions. Avoid editing destination paths concurrently with an apply operation.
 
