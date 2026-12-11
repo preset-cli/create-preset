@@ -1,5 +1,13 @@
 ## Unreleased
 
+## [1.2.0](https://github.com/preset-cli/create-preset/releases/tag/v1.2.0) (2026-12-11)
+
+<!-- release-notes:commits -->
+
+### Features
+
+* support interactive JSON conflict merging during apply ([ff73277](https://github.com/preset-cli/create-preset/commit/ff73277be8fb4efc8ba94027bd20b80364387f2b))
+
 ## [1.1.0](https://github.com/preset-cli/create-preset/releases/tag/v1.1.0) (2026-10-22)
 
 <!-- release-notes:commits -->
